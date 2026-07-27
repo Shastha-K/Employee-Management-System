@@ -2,7 +2,7 @@ public class Employee {
     private String name;
     private int id;
     private String email;
-    private int salary;
+    private double salary;
     private String dept;
 
     public Employee(){}

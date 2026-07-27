@@ -1,12 +1,24 @@
+package model;
+
 public class Developer extends Employee {
+    private String programmingLanguage;
+
     public Developer() {
         super();
     }
 
     public Developer(int employeeId, String name, int age,
-                     String department, double salary, String email) {
-
+                     String department, double salary, String email, String programmingLanguage) {
         super(employeeId, name, age, department, salary, email);
+        this.programmingLanguage = programmingLanguage;
+    }
+
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
+    }
+
+    public void setProgrammingLanguage(String programmingLanguage) {
+        this.programmingLanguage = programmingLanguage;
     }
 
 
@@ -20,5 +32,6 @@ public class Developer extends Employee {
         System.out.println("Department: " + getDepartment());
         System.out.println("Salary: " + getSalary());
         System.out.println("Email: " + getEmail());
+        System.out.println("Programming Language: " + programmingLanguage);
     }
 }

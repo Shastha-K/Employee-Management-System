@@ -1,67 +1,80 @@
+package model;
 public class Employee {
+    private int employeeId;
     private String name;
-    private int id;
-    private String email;
+    private int age;
+    private String department;
     private double salary;
-    private String dept;
+    private String email;
 
     public Employee(){}
 
-    public Employee(String name, int id, String email, int salary, String dept) {
+    public Employee(int employeeId, String name, int age, String department, double salary, String email) {
+        this.employeeId = employeeId;
         this.name = name;
-        this.id = id;
-        this.email = email;
+        this.age = age;
+        this.department = department;
         this.salary = salary;
-        this.dept = dept;
+        this.email = email;
     }
 //get/find
-    public int getId() {
-        return id;
+    public int getEmployeeId() {
+        return employeeId;
     }
 
-    public int getSalary() {
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public double getSalary() {
         return salary;
-    }
-
-    public String getDept() {
-        return dept;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public String getName() {
-        return name;
-    }
 //set
-    public void setDept(String dept) {
-        this.dept = dept;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setEmployeeId(int employeeId) {
+        this.employeeId = employeeId;
     }
 
     public void setName(String name) {
         this.name = name;
     }
 
-    public void setSalary(int salary) {
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setSalary(double salary) {
         this.salary = salary;
     }
 
     public void displayDetails(){
         System.out.println("Employee Details:");
+        System.out.println("Employee ID: " + employeeId);
         System.out.println("Name: " + name);
-        System.out.println("ID: " + id);
+        System.out.println("Age: " + age);
+        System.out.println("Department: " + department);
         System.out.println("Email: " + email);
         System.out.println("Salary: " + salary);
-        System.out.println("Department: " + dept);
     }
 
 }

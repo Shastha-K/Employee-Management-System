@@ -1,11 +1,12 @@
-package service;
+package com.employee.service;
 
-import exception.DuplicateEmployeeException;
-import exception.EmployeeNotFoundException;
-import exception.InvalidSalaryException;
-import model.Employee;
+import com.employee.exception.DuplicateEmployeeException;
+import com.employee.exception.EmployeeNotFoundException;
+import com.employee.exception.InvalidSalaryException;
+import com.employee.model.Employee;
 
-public interface EmployeeService{
+public interface EmployeeService {
+
     void addEmployee(Employee employee) throws DuplicateEmployeeException, InvalidSalaryException;
 
     void removeEmployee(int employeeId) throws EmployeeNotFoundException;
@@ -19,7 +20,9 @@ public interface EmployeeService{
     void updateSalary(int employeeId, double salary) throws EmployeeNotFoundException, InvalidSalaryException;
 
     void viewEmployees();
+
     void displayDepartmentWise();
+
     void sortEmployeesBySalary();
 
 }

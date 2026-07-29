@@ -1,18 +1,18 @@
-package service;
+package com.employee.service;
 
-import exception.DuplicateEmployeeException;
-import exception.EmployeeNotFoundException;
-import exception.InvalidSalaryException;
-import model.Employee;
-import util.EmployeeComparator;
-
+import com.employee.exception.DuplicateEmployeeException;
+import com.employee.exception.EmployeeNotFoundException;
+import com.employee.exception.InvalidSalaryException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.employee.model.Employee;
+import com.employee.util.EmployeeComparator;
 
 public class EmployeeServiceImpl implements EmployeeService {
+
     private final List<Employee> employeeList;
     private final Map<Integer, Employee> employeeMap;
 

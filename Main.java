@@ -1,18 +1,20 @@
+
 import java.util.*;
-import model.Developer;
-import model.Employee;
-import model.Manager;
-import service.EmployeeService;
-import service.EmployeeServiceImpl;
-import exception.DuplicateEmployeeException;
-import exception.EmployeeNotFoundException;
-import exception.InvalidSalaryException;
+import com.employee.exception.DuplicateEmployeeException;
+import com.employee.exception.EmployeeNotFoundException;
+import com.employee.exception.InvalidSalaryException;
+import com.employee.model.Employee;
+import com.employee.model.EmployeeType;
+import com.employee.model.Role;
+import com.employee.service.EmployeeService;
+import com.employee.service.EmployeeServiceImpl;
 
 public class Main {
+
     public static void main(String[] args) {
         EmployeeService service = new EmployeeServiceImpl();
         Scanner sc = new Scanner(System.in);
-        int choice;
+        int choice = 0;
         do {
             System.out.println("EMPLOYEE MANAGEMENT SYSTEM");
             System.out.println("1. Add Employee");
@@ -24,17 +26,47 @@ public class Main {
             System.out.println("7. Department-wise Sort");
             System.out.println("8. Exit");
             System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
 
             try {
+                choice = sc.nextInt();
+                sc.nextLine();
+
                 switch (choice) {
                     case 1:
-                        System.out.println("1. Developer");
-                        System.out.println("2. Manager");
-                        System.out.print("Choose Employee Type: ");
-
-                        int type = sc.nextInt();
+                        System.out.println("Select Employee Role:");
+                        Role[] roles = Role.values();
+                        for (int i = 0; i < roles.length; i++) {
+                            System.out.println((i + 1) + ". " + roles[i]);
+                        }
+                        System.out.print("Enter choice: ");
+                        int roleChoice = sc.nextInt();
                         sc.nextLine();
+                        if (roleChoice < 1 || roleChoice > roles.length) {
+                            throw new IllegalArgumentException("Invalid role choice.");
+                        }
+                        Role role = roles[roleChoice - 1];
+
+                        System.out.println("Select Employee Type:");
+                        EmployeeType[] types = EmployeeType.values();
+                        for (int i = 0; i < types.length; i++) {
+                            System.out.println((i + 1) + ". " + types[i]);
+                        }
+                        System.out.print("Enter choice: ");
+                        int typeChoice = sc.nextInt();
+                        sc.nextLine();
+                        if (typeChoice < 1 || typeChoice > types.length) {
+                            throw new IllegalArgumentException("Invalid type choice.");
+                        }
+                        EmployeeType type = types[typeChoice - 1];
+
+                        String startDate = "";
+                        String endDate = "";
+                        if (type == EmployeeType.CONTRACT || type == EmployeeType.INTERN) {
+                            System.out.print("Enter Start Date: ");
+                            startDate = sc.nextLine();
+                            System.out.print("Enter End Date: ");
+                            endDate = sc.nextLine();
+                        }
 
                         System.out.print("Enter Employee ID: ");
                         int id = sc.nextInt();
@@ -57,18 +89,8 @@ public class Main {
                         System.out.print("Enter Email: ");
                         String email = sc.nextLine();
 
-                        if (type == 1) {
-                            System.out.print("Enter Programming Language: ");
-                            String language = sc.nextLine();
-                            Developer developer = new Developer(id, name, age, department, salary, email, language);
-                            service.addEmployee(developer);
-                        } else if (type == 2) {
-                            System.out.print("Enter Team Size: ");
-                            int teamSize = sc.nextInt();
-                            sc.nextLine();
-                            Manager manager = new Manager(id, name, age, department, salary, email, teamSize);
-                            service.addEmployee(manager);
-                        } else System.out.println("Invalid Employee Type.");
+                        Employee emp = new Employee(id, name, age, department, salary, email, role, type, startDate, endDate);
+                        service.addEmployee(emp);
                         break;
 
                     case 2:
@@ -92,7 +114,9 @@ public class Main {
                             String searchName = sc.nextLine();
                             Employee employee = service.searchEmployee(searchName);
                             employee.displayDetails();
-                        } else System.out.println("Invalid Choice.");
+                        } else {
+                            System.out.println("Invalid Choice.");
+                        }
                         break;
 
                     case 4:
@@ -115,7 +139,9 @@ public class Main {
                             double newSalary = sc.nextDouble();
                             sc.nextLine();
                             service.updateSalary(employeeName, newSalary);
-                        } else System.out.println("Invalid Choice.");
+                        } else {
+                            System.out.println("Invalid Choice.");
+                        }
                         break;
 
                     case 5:
@@ -134,39 +160,27 @@ public class Main {
                         break;
 
                     case 8:
-                        System.out.println("The End.");
                         break;
 
                     default:
                         System.out.println("Invalid Choice.");
                 }
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input type. Please enter the correct format.");
+                sc.nextLine(); // clear buffer
             } catch (DuplicateEmployeeException e) {
-
                 System.out.println("Error: " + e.getMessage());
-
             } catch (EmployeeNotFoundException e) {
-
                 System.out.println("Error: " + e.getMessage());
-
             } catch (InvalidSalaryException e) {
-
                 System.out.println("Error: " + e.getMessage());
-
             } catch (IllegalArgumentException e) {
-
                 System.out.println("Validation Error: " + e.getMessage());
-
             } catch (Exception e) {
-
                 System.out.println("Unexpected Error: " + e.getMessage());
-
-            } finally {
-
-                System.out.println("The End");
-
             }
-        }
-            while (choice != 8) ;
-            sc.close();
+        } while (choice != 8);
+        System.out.println("The End.");
+        sc.close();
     }
 }

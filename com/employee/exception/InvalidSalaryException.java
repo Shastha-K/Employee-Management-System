@@ -1,4 +1,4 @@
-package exception;
+package com.employee.exception;
 
 public class InvalidSalaryException extends Exception {
 

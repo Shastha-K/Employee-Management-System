@@ -1,6 +1,6 @@
-package util;
+package com.employee.util;
 
-import model.Employee;
+import com.employee.model.Employee;
 import java.util.Comparator;
 
 public class EmployeeComparator implements Comparator<Employee> {

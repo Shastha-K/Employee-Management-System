@@ -3,11 +3,9 @@ package com.employee.service;
 import com.employee.exception.DuplicateEmployeeException;
 import com.employee.exception.EmployeeNotFoundException;
 import com.employee.exception.InvalidSalaryException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+
+import java.util.*;
+
 import com.employee.model.Employee;
 import com.employee.util.EmployeeComparator;
 
@@ -60,13 +58,22 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee searchEmployee(String employeeName) throws EmployeeNotFoundException {
-        for (Employee employee : employeeList) {
-            if (employee.getName().equalsIgnoreCase(employeeName)) {
-                return employee;
+    public List<Employee> searchEmployee(String employeeName) throws EmployeeNotFoundException {
+        List<Employee> search = new ArrayList<>();
+        String q = employeeName == null ? "": employeeName.toLowerCase();
+        for(Employee employee: employeeList){
+            if(employee.getName() != null && employee.getName().toLowerCase().contains(q)){
+                search.add(employee);
             }
         }
-        throw new EmployeeNotFoundException("Employee not found.");
+        if(search.isEmpty()) throw new EmployeeNotFoundException("Employee not found.");
+        return search;
+//        for (Employee employee : employeeList) {
+//            if (employee.getName().equalsIgnoreCase(employeeName)) {
+//                return employee;
+//            }
+//        }
+//        throw new EmployeeNotFoundException("Employee not found.");
     }
 
 

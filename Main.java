@@ -111,8 +111,9 @@ public class Main {
                         } else if (searchChoice == 2) {
                             System.out.print("Enter Employee Name: ");
                             String searchName = sc.nextLine();
-                            Employee employee = service.searchEmployee(searchName);
-                            employee.displayDetails();
+                            List<Employee> found = service.searchEmployee(searchName);
+                            System.out.println(found.size() + " employee(s) found: ");
+                            for (Employee employee: found ) employee.displayDetails();
                         } else {
                             System.out.println("Invalid Choice.");
                         }

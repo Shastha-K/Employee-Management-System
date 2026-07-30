@@ -4,6 +4,7 @@ import com.employee.exception.DuplicateEmployeeException;
 import com.employee.exception.EmployeeNotFoundException;
 import com.employee.exception.InvalidSalaryException;
 import com.employee.model.Employee;
+import java.util.*;
 
 public interface EmployeeService {
 
@@ -13,8 +14,7 @@ public interface EmployeeService {
 
     Employee searchEmployee(int employeeId) throws EmployeeNotFoundException;
 
-    Employee searchEmployee(String employeeName) throws EmployeeNotFoundException;
-
+    List<Employee> searchEmployee(String employeeName) throws EmployeeNotFoundException;
 
     void viewEmployees();
 

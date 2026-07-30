@@ -115,13 +115,28 @@ public class Main {
                             System.out.print("Enter Employee Name: ");
                             String searchName = sc.nextLine();
                             List<Employee> found = service.search(searchName);
+                            System.out.println("Search Results");
                             System.out.println(found.size() + " employee(s) found: ");
-                            for (Employee employee: found ) System.out.println(employee);
+
+                            int temp = 1;
+                            for (Employee employee: found ){
+                                System.out.println(temp + ". " + employee.getName());
+                                temp++;
+                            }
+
+                            System.out.println("Enter number to view details:");
+                            int sel = sc.nextInt();
+                            sc.nextLine();
+
+                            if(sel<1 || sel>found.size()) System.out.println("Invalid selection.");
+                            else{
+                                System.out.println("Employee Details:");
+                                System.out.println(found.get(sel-1));
+                            }
                         } else {
                             System.out.println("Invalid Choice.");
                         }
                         break;
-
 
                     case 4:
                         System.out.print("Enter Employee ID to Delete: ");

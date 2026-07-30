@@ -20,11 +20,10 @@ public class Main {
             System.out.println("1. Add Employee");
             System.out.println("2. View Employees");
             System.out.println("3. Search Employee");
-            System.out.println("4. Update Salary");
-            System.out.println("5. Delete Employee");
-            System.out.println("6. Sort Employee by salary");
-            System.out.println("7. Department-wise Sort");
-            System.out.println("8. Exit");
+            System.out.println("4. Delete Employee");
+            System.out.println("5. Sort Employee by salary");
+            System.out.println("6. Department-wise Sort");
+            System.out.println("7. Exit");
             System.out.print("Enter your choice: ");
 
             try {
@@ -119,47 +118,23 @@ public class Main {
                         }
                         break;
 
-                    case 4:
-                        System.out.println("Update Salary By:");
-                        System.out.println("1. Employee ID");
-                        System.out.println("2. Employee Name");
-                        int updateChoice = sc.nextInt();
-                        sc.nextLine();
-                        if (updateChoice == 1) {
-                            System.out.print("Enter Employee ID: ");
-                            int employeeId = sc.nextInt();
-                            System.out.print("Enter New Salary: ");
-                            double newSalary = sc.nextDouble();
-                            sc.nextLine();
-                            service.updateSalary(employeeId, newSalary);
-                        } else if (updateChoice == 2) {
-                            System.out.print("Enter Employee Name: ");
-                            String employeeName = sc.nextLine();
-                            System.out.print("Enter New Salary: ");
-                            double newSalary = sc.nextDouble();
-                            sc.nextLine();
-                            service.updateSalary(employeeName, newSalary);
-                        } else {
-                            System.out.println("Invalid Choice.");
-                        }
-                        break;
 
-                    case 5:
+                    case 4:
                         System.out.print("Enter Employee ID to Delete: ");
                         int deleteId = sc.nextInt();
                         sc.nextLine();
                         service.removeEmployee(deleteId);
                         break;
 
-                    case 6:
+                    case 5:
                         service.sortEmployeesBySalary();
                         break;
 
-                    case 7:
+                    case 6:
                         service.displayDepartmentWise();
                         break;
 
-                    case 8:
+                    case 7:
                         break;
 
                     default:
@@ -179,7 +154,7 @@ public class Main {
             } catch (Exception e) {
                 System.out.println("Unexpected Error: " + e.getMessage());
             }
-        } while (choice != 8);
+        } while (choice != 7);
         System.out.println("The End.");
         sc.close();
     }

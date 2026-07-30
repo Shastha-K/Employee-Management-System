@@ -15,9 +15,6 @@ public interface EmployeeService {
 
     Employee searchEmployee(String employeeName) throws EmployeeNotFoundException;
 
-    void updateSalary(String employeeName, double salary) throws EmployeeNotFoundException, InvalidSalaryException;
-
-    void updateSalary(int employeeId, double salary) throws EmployeeNotFoundException, InvalidSalaryException;
 
     void viewEmployees();
 

@@ -69,25 +69,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         throw new EmployeeNotFoundException("Employee not found.");
     }
 
-    @Override
-    public void updateSalary(int employeeId, double salary) throws EmployeeNotFoundException, InvalidSalaryException {
-        if (salary <= 0) {
-            throw new InvalidSalaryException("Salary must be greater than zero.");
-        }
-        Employee employee = searchEmployee(employeeId);
-        employee.setSalary(salary);
-        System.out.println("Salary updated successfully.");
-    }
-
-    @Override
-    public void updateSalary(String employeeName, double salary) throws EmployeeNotFoundException, InvalidSalaryException {
-        if (salary <= 0) {
-            throw new InvalidSalaryException("Salary must be greater than zero.");
-        }
-        Employee employee = searchEmployee(employeeName);
-        employee.setSalary(salary);
-        System.out.println("Salary updated successfully.");
-    }
 
     @Override
     public void viewEmployees() {

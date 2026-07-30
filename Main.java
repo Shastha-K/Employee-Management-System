@@ -1,5 +1,4 @@
 
-import java.util.*;
 import com.employee.exception.DuplicateEmployeeException;
 import com.employee.exception.EmployeeNotFoundException;
 import com.employee.exception.InvalidSalaryException;
@@ -9,6 +8,7 @@ import com.employee.model.Role;
 import com.employee.service.EmployeeService;
 import com.employee.service.EmployeeServiceImpl;
 import java.time.*;
+import java.util.*;
 
 public class Main {
 
@@ -90,7 +90,9 @@ public class Main {
                         String email = sc.nextLine();
 
                         Employee emp = new Employee(id, name, age, department, salary, email, role, type, startDate, endDate);
-                        service.addEmployee(emp);
+                        String res = service.add(emp);
+                        System.out.println(res);
+                        System.out.println("Employee added successfully.");
                         break;
 
                     case 2:
@@ -107,12 +109,12 @@ public class Main {
                             System.out.print("Enter Employee ID: ");
                             int searchId = sc.nextInt();
                             sc.nextLine();
-                            Employee employee = service.searchEmployee(searchId);
+                            Employee employee = service.search(searchId);
                             System.out.println(employee);
                         } else if (searchChoice == 2) {
                             System.out.print("Enter Employee Name: ");
                             String searchName = sc.nextLine();
-                            List<Employee> found = service.searchEmployee(searchName);
+                            List<Employee> found = service.search(searchName);
                             System.out.println(found.size() + " employee(s) found: ");
                             for (Employee employee: found ) System.out.println(employee);
                         } else {
@@ -125,7 +127,7 @@ public class Main {
                         System.out.print("Enter Employee ID to Delete: ");
                         int deleteId = sc.nextInt();
                         sc.nextLine();
-                        service.removeEmployee(deleteId);
+                        service.remove(deleteId);
                         break;
 
                     case 5:

@@ -8,13 +8,13 @@ import java.util.*;
 
 public interface EmployeeService {
 
-    void addEmployee(Employee employee) throws DuplicateEmployeeException, InvalidSalaryException;
+    String add(Employee employee) throws DuplicateEmployeeException, InvalidSalaryException;
 
-    void removeEmployee(int employeeId) throws EmployeeNotFoundException;
+    void remove(int employeeId) throws EmployeeNotFoundException;
 
-    Employee searchEmployee(int employeeId) throws EmployeeNotFoundException;
+    Employee search(int employeeId) throws EmployeeNotFoundException;
 
-    List<Employee> searchEmployee(String employeeName) throws EmployeeNotFoundException;
+    List<Employee> search(String employeeName) throws EmployeeNotFoundException;
 
     void viewEmployees();
 

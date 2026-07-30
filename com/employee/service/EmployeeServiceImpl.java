@@ -3,11 +3,9 @@ package com.employee.service;
 import com.employee.exception.DuplicateEmployeeException;
 import com.employee.exception.EmployeeNotFoundException;
 import com.employee.exception.InvalidSalaryException;
-
-import java.util.*;
-
 import com.employee.model.Employee;
 import com.employee.util.EmployeeComparator;
+import java.util.*;
 
 public class EmployeeServiceImpl implements EmployeeService {
 
@@ -20,7 +18,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public void addEmployee(Employee employee) throws DuplicateEmployeeException, InvalidSalaryException {
+    public String add(Employee employee) throws DuplicateEmployeeException, InvalidSalaryException {
         if (employeeMap.containsKey(employee.getEmployeeId())) {
             throw new DuplicateEmployeeException("Employee ID " + employee.getEmployeeId() + " already exists.");
         }
@@ -36,10 +34,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         employeeList.add(employee);
         employeeMap.put(employee.getEmployeeId(), employee);
+        return employee.toString();
     }
 
     @Override
-    public void removeEmployee(int employeeId) throws EmployeeNotFoundException {
+    public void remove(int employeeId) throws EmployeeNotFoundException {
         Employee employee = employeeMap.get(employeeId);
         if (employee == null) {
             throw new EmployeeNotFoundException("Employee does not exist.");
@@ -49,7 +48,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee searchEmployee(int employeeId) throws EmployeeNotFoundException {
+    public Employee search(int employeeId) throws EmployeeNotFoundException {
         Employee employee = employeeMap.get(employeeId);
         if (employee == null) {
             throw new EmployeeNotFoundException("Employee ID not found.");
@@ -58,7 +57,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<Employee> searchEmployee(String employeeName) throws EmployeeNotFoundException {
+    public List<Employee> search(String employeeName) throws EmployeeNotFoundException {
         List<Employee> search = new ArrayList<>();
         String q = employeeName == null ? "": employeeName.toLowerCase();
         for(Employee employee: employeeList){
@@ -114,9 +113,12 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         for (Map.Entry<String, List<Employee>> entry : departmentMap.entrySet()) {
             System.out.println("Department: " + entry.getKey());
+            int i = 1;
             for (Employee employee : entry.getValue()) {
-                System.out.println(employee);
+                System.out.println(i + ". " + employee);
+                i++;
             }
+            System.out.println();
         }
     }
 }

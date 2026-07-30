@@ -1,4 +1,5 @@
 package com.employee.model;
+import java.time.LocalDate;
 public class Employee {
     private int employeeId;
     private String name;
@@ -8,12 +9,12 @@ public class Employee {
     private String email;
     private Role role;
     private EmployeeType employeeType;
-    private String startDate;
-    private String endDate;
+    private LocalDate startDate;
+    private LocalDate endDate;
 
     public Employee(){}
 
-    public Employee(int employeeId, String name, int age, String department, double salary, String email, Role role, EmployeeType employeeType, String startDate, String endDate) {
+    public Employee(int employeeId, String name, int age, String department, double salary, String email, Role role, EmployeeType employeeType, LocalDate startDate, LocalDate endDate) {
         this.employeeId = employeeId;
         this.name = name;
         this.age = age;
@@ -58,11 +59,11 @@ public class Employee {
         return employeeType;
     }
 
-    public String getStartDate() {
+    public LocalDate getStartDate() {
         return startDate;
     }
 
-    public String getEndDate() {
+    public LocalDate getEndDate() {
         return endDate;
     }
 
@@ -99,30 +100,28 @@ public class Employee {
         this.employeeType = employeeType;
     }
 
-    public void setStartDate(String startDate) {
+    public void setStartDate(LocalDate startDate) {
         this.startDate = startDate;
     }
 
-    public void setEndDate(String endDate) {
+    public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
     }
 
-    public void displayDetails(){
-        System.out.println("Employee Details:");
-        System.out.println("Employee ID: " + employeeId);
-        System.out.println("Name: " + name);
-        System.out.println("Role: " + role);
-        System.out.println("Type: " + employeeType);
-        if (startDate != null && !startDate.isEmpty()) {
-            System.out.println("Start Date: " + startDate);
-        }
-        if (endDate != null && !endDate.isEmpty()) {
-            System.out.println("End Date: " + endDate);
-        }
-        System.out.println("Age: " + age);
-        System.out.println("Department: " + department);
-        System.out.println("Email: " + email);
-        System.out.println("Salary: " + salary);
+    @Override
+    public String toString() {
+        return "Employee{" +
+               "employeeId=" + employeeId +
+               ", name='" + name + '\'' +
+               ", age=" + age +
+               ", department='" + department + '\'' +
+               ", role=" + role +
+               ", type=" + employeeType +
+               (startDate != null ? ", startDate=" + startDate : "") +
+               (endDate != null ? ", endDate=" + endDate : "") +
+               ", email='" + email + '\'' +
+               ", salary=" + salary +
+               '}';
     }
 
 }

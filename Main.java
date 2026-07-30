@@ -8,6 +8,7 @@ import com.employee.model.EmployeeType;
 import com.employee.model.Role;
 import com.employee.service.EmployeeService;
 import com.employee.service.EmployeeServiceImpl;
+import java.time.*;
 
 public class Main {
 
@@ -58,13 +59,13 @@ public class Main {
                         }
                         EmployeeType type = types[typeChoice - 1];
 
-                        String startDate = "";
-                        String endDate = "";
+                        LocalDate startDate = null;
+                        LocalDate endDate = null;
                         if (type == EmployeeType.CONTRACT || type == EmployeeType.INTERN) {
-                            System.out.print("Enter Start Date: ");
-                            startDate = sc.nextLine();
-                            System.out.print("Enter End Date: ");
-                            endDate = sc.nextLine();
+                            System.out.print("Enter Start Date (yyyy-MM-dd): ");
+                            startDate = LocalDate.parse(sc.nextLine());
+                            System.out.print("Enter End Date (yyyy-MM-dd): ");
+                            endDate = LocalDate.parse(sc.nextLine());
                         }
 
                         System.out.print("Enter Employee ID: ");
@@ -107,13 +108,13 @@ public class Main {
                             int searchId = sc.nextInt();
                             sc.nextLine();
                             Employee employee = service.searchEmployee(searchId);
-                            employee.displayDetails();
+                            System.out.println(employee);
                         } else if (searchChoice == 2) {
                             System.out.print("Enter Employee Name: ");
                             String searchName = sc.nextLine();
                             List<Employee> found = service.searchEmployee(searchName);
                             System.out.println(found.size() + " employee(s) found: ");
-                            for (Employee employee: found ) employee.displayDetails();
+                            for (Employee employee: found ) System.out.println(employee);
                         } else {
                             System.out.println("Invalid Choice.");
                         }

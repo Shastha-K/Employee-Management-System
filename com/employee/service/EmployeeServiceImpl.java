@@ -84,7 +84,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             return;
         }
         for (Employee employee : employeeList) {
-            employee.displayDetails();
+            System.out.println(employee);
         }
     }
 
@@ -97,7 +97,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         Collections.sort(employeeList, new EmployeeComparator());
         System.out.println("Employees Sorted by Salary:");
         for (Employee employee : employeeList) {
-            employee.displayDetails();
+            System.out.println(employee);
         }
     }
 
@@ -115,7 +115,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         for (Map.Entry<String, List<Employee>> entry : departmentMap.entrySet()) {
             System.out.println("Department: " + entry.getKey());
             for (Employee employee : entry.getValue()) {
-                employee.displayDetails();
+                System.out.println(employee);
             }
         }
     }
